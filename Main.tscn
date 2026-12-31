@@ -2,21 +2,33 @@
 
 [ext_resource type="Script" uid="uid://crtg228ddq8f8" path="res://player.gd" id="1_glv2v"]
 [ext_resource type="Texture2D" uid="uid://kpmhuunw2gql" path="res://icon.svg" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://dqriq2tle2dk1" path="res://enemy.tscn" id="3_r0du0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sve86"]
 radius = 20.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_r0du0"]
+radius = 20.0
+
 [node name="Main" type="Node2D" unique_id=1574328937]
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1892674818]
+[node name="Node2" type="Node2D" parent="." unique_id=1892674818]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=559964652]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=559964652]
 script = ExtResource("1_glv2v")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=827154682]
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=827154682]
 position = Vector2(0, -1.0000114)
 scale = Vector2(0.2265625, 0.1953125)
 texture = ExtResource("2_uu6xs")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=371431095]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=371431095]
 shape = SubResource("CircleShape2D_sve86")
+
+[node name="Hurtbox" type="Area2D" parent="Player" unique_id=1454586371]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hurtbox" unique_id=1147235352]
+shape = SubResource("CircleShape2D_r0du0")
+
+[node name="Enemy" parent="." unique_id=1643798731 instance=ExtResource("3_r0du0")]
+position = Vector2(237, 146)
